@@ -28,7 +28,7 @@ void pic_remap() {
 
     // ICW2
     outb(PIC1_DATA, 0x20); // Master -> 32
-    outb(PIC2_DATA, 0x28);         // Slave -> 40
+    outb(PIC2_DATA, 0x28); // Slave -> 40
 
     // ICW3
     outb(PIC1_DATA, 0x04);
@@ -38,8 +38,8 @@ void pic_remap() {
     outb(PIC1_DATA, 0x01);
     outb(PIC2_DATA, 0x01);
 
-    // Use 0xFD to ONLY enable Keyboard (IRQ 1). Disable Timer (IRQ 0) for now.
-    outb(PIC1_DATA, 0xFD);
+    // 0xFC (11111100) enables both IRQ 0 (Timer) and IRQ 1 (Keyboard)
+    outb(PIC1_DATA, 0xFC);
     outb(PIC2_DATA, 0xFF);
 
     outb(0x64, 0xAE); // Enable keyboard
