@@ -40,6 +40,8 @@ void cmd_memstat(const string& args);
 void cmd_cat(const string& args);
 void cmd_write(const string& args);
 void cmd_touch(const string& args);
+void cmd_mkdir(const string& args);
 void cmd_rm(const string& args);
+void cmd_ls(const string& args);
 
 #endif
