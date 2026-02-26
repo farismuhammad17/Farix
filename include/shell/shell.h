@@ -20,15 +20,15 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #ifndef SHELL_H
 #define SHELL_H
 
-#include "types/string.h"
+#include <string>
 
-extern string* shell_directory;
-extern string* shell_buffer;
-extern bool    shell_buffer_ready;
+extern std::string shell_directory;
+extern std::string shell_buffer;
+extern bool        shell_buffer_ready;
 
 void init_shell();
 void shell_update();
 
-void shell_parse(const string& input);
+void shell_parse(const std::string& input);
 
 #endif
