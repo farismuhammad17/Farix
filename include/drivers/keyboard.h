@@ -33,6 +33,8 @@ extern volatile int  kbd_tail;
 extern bool shift_pressed;
 extern unsigned char kbd[128];
 
+void init_keyboard();
+
 extern "C" void keyboard_handler();
 
 #endif
