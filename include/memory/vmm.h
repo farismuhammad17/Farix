@@ -29,9 +29,11 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #define ENTRIES_PER_TABLE 1024
 
+extern uint32_t* kernel_directory;
+
 void init_vmm();
 
-void vmm_map_page(void* phys, void* virt, uint32_t flags);
+void vmm_map_page(uint32_t* dir, void* phys, void* virt, uint32_t flags);
 void vmm_switch_directory(uint32_t* directory);
 
 #endif
