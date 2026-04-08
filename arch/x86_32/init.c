@@ -24,6 +24,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "arch/stubs.h"
 #include "arch/x86/gdt.h"
 #include "arch/x86/multiboot.h"
+#include "arch/x86/pci.h"
 #include "arch/x86/pic.h"
 #include "arch/x86/tss.h"
 #include "memory/heap.h"
@@ -47,6 +48,8 @@ void arch_kmain(uint32_t magic, multiboot_info* _mbi) {
 
     init_pmm();
     init_vmm();
+
+    init_pci();
 
     init_gdt();
 
