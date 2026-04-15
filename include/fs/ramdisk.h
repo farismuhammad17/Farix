@@ -30,9 +30,9 @@ void      init_ramdisk();
 
 int       ramdisk_read   (const char* name, void* buffer, size_t size, uint32_t offset);
 int       ramdisk_write  (const char* name, const void* buffer, size_t size, uint32_t offset);
-bool      ramdisk_create (const char* name);
-bool      ramdisk_mkdir  (const char* name);
-bool      ramdisk_remove (const char* name);
+int       ramdisk_create (const char* name);
+int       ramdisk_mkdir  (const char* name);
+int       ramdisk_remove (const char* name);
 File*     ramdisk_get    (const char* name);
 FileNode* ramdisk_getall (const char* path);
 
