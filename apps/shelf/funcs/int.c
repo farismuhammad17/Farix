@@ -26,7 +26,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 void cmd_int(const char* args) {
     if (!args) {
-        printf("int: Interrupt ID unspecified.");
+        sh_print("int: Interrupt ID unspecified.");
         return;
     }
 
