@@ -24,12 +24,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #define MAX_FILES 64
 
 void cmd_ls(const char* args) {
-    char* path;
+    char path[MAX_DIRECTORY_PATH_LEN];
 
     if (args[0] == '\0') {
-        path = shell_directory;
+        strncpy(path, shell_directory, MAX_DIRECTORY_PATH_LEN);
     } else {
-        path = full_path_to(args);
+        full_path_to(args, path);
     }
 
     FileData buffer[MAX_FILES];
