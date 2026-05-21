@@ -23,8 +23,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <stdint.h>
 
 typedef struct {
-    int (*read)(uint32_t lba, void* buf);
-    int (*write)(uint32_t lba, void* buf);
+    void (*read)(uint32_t lba, uint8_t* buf);
+    void (*write)(uint32_t lba, uint8_t* buf);
 } BDLDevice;
 
 void RARE_FUNC init_storage();
