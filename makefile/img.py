@@ -22,6 +22,8 @@ import os
 import shutil
 import subprocess
 
+import makefile.sysmods
+
 import makefile.globals as m
 
 def disk_img():
@@ -36,3 +38,5 @@ def disk_img():
     m.run(f"mmd -i {m.DISK_PATH} ::/system")
 
     print(f"\x1b[32mCreated disk at {m.DISK_PATH}\x1b[0m")
+
+    makefile.sysmods.build_sysmods()
