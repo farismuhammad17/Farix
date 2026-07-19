@@ -21,32 +21,20 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #ifndef DEVICES_H
 #define DEVICES_H
 
-#include <stdint.h> // TODO REM When timer device is moved out
-
 #define UART_DEV_ID          1
 #define PIT_DEV_ID           2
 
 // DEVELOPER NOTE:
 // Every device struct MUST have a next pointer
-// to itself placed at the start of the struct.
+// to itself placed at the start of the struct,
+// except in devices where only one need to be
+// at a time (eg. timer, storage device, etc.)
 
 typedef enum {
     DEV_OUTPUT,
     DEV_INPUT,
     DEV_TIMER
 } dev_type_t;
-
-typedef struct timer_dev_t {
-    struct timer_dev_t* next;
-    uint8_t id;
-
-    uint64_t (*get_timer_uptime_microseconds)();
-    void (*timer_stall)(uint64_t microseconds);
-
-    void (*interrupt_handler)();
-} timer_dev_t;
-
-extern timer_dev_t* timer_dev_head;
 
 void register_device(dev_type_t type, void* device);
 void unregister_device(dev_type_t type, void* device);
