@@ -49,7 +49,7 @@ def run(apps_only: bool = False):
 
 def help():
     return {
-        "USAGE": "fx clean --apps-only",
+        "USAGE": "fx clean <--apps-only>",
         "ARGS": {
             "--apps-only": "Removes only the build artifacts of the apps."
         },
